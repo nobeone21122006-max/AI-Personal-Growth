@@ -82,14 +82,6 @@ with center:
             with tab_login:
                 st.markdown("### Tiếp tục hành trình của bạn")
                 st.caption("Sử dụng thông tin tài khoản đã đăng ký.")
-                # ➕ MỚI: nút đăng nhập Google.
-                # target="_self" để mở trong cùng tab, giữ nguyên session Streamlit.
-                st.markdown(
-                    f'<a class="google-login-btn" href="{st.session_state.api_client.google_login_url()}" target="_self">'
-                    f'{_GOOGLE_ICON}<span>Đăng nhập bằng Google</span></a>'
-                    '<div class="auth-or">hoặc</div>',
-                    unsafe_allow_html=True,
-                )
                 with st.form("login_form", clear_on_submit=False):
                     username = st.text_input("Email", placeholder="name@example.com", key="login_user")
                     password = st.text_input("Mật khẩu", type="password", placeholder="Nhập mật khẩu", key="login_pass")
