@@ -1369,6 +1369,13 @@ def render_sidebar() -> None:
                 st.session_state.logged_in = False
                 st.session_state.user = None
                 api.set_token(None)
+                for _k in (
+                    "calendar_tasks",
+                    "calendar_tasks_owner",
+                    "monthly_throttle_result",
+                    "inject_project_result",
+                ):
+                    st.session_state.pop(_k, None)
                 st.rerun()
         else:
             st.markdown(

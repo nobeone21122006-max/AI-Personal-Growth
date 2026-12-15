@@ -328,6 +328,13 @@ if "cal_year" not in st.session_state:
 if "cal_month" not in st.session_state:
     st.session_state.cal_month = today.month
 
+current_cal_owner = str(user.get("id") or user.get("email") or user.get("username") or "guest")
+if st.session_state.get("calendar_tasks_owner") != current_cal_owner:
+    st.session_state.pop("calendar_tasks", None)
+    st.session_state.pop("monthly_throttle_result", None)
+    st.session_state.pop("inject_project_result", None)
+    st.session_state.calendar_tasks_owner = current_cal_owner
+
 if "calendar_tasks" not in st.session_state:
     saved_tasks = load_calendar_tasks(user)
     if saved_tasks:
@@ -353,7 +360,7 @@ if "calendar_tasks" not in st.session_state:
             }
         )
     # Nếu chưa có nhiệm vụ nào (chưa đăng nhập / API rỗng), tạo vài thẻ mẫu đúng như giao diện
-    if not initial_tasks:
+    if not initial_tasks and getattr(api, "use_mock", False):
         prev_day = (today - timedelta(days=1)).isoformat()
         next_week = (today + timedelta(days=8)).isoformat()
         initial_tasks = [
